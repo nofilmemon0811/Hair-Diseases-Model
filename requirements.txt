@@ -1,0 +1,5 @@
+fastapi==0.115.6
+onnxruntime>=1.18.0
+pillow>=10.3.0
+numpy>=1.26,<3
+python-multipart>=0.0.9
