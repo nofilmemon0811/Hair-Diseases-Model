@@ -135,3 +135,19 @@ async def predict(file: UploadFile = File(...), x_api_key: str = Header(default=
 # Vercel sends the request with or without the /api prefix, so serve both.
 app.include_router(router)
 app.include_router(router, prefix="/api")
+
+
+# Vercel may pass the path as /api/index, /api/predict or /predict depending on the rewrite.
+# Normalise every variant to /health or /predict so the routes always match.
+@app.middleware("http")
+async def normalise_path(request, call_next):
+    path = request.scope.get("path", "")
+    for name in ("health", "predict"):
+        if path.rstrip("/").endswith("/" + name):
+            request.scope["path"] = "/" + name
+            break
+    else:
+        q = request.query_params.get("path", "")          # fallback: ?path=predict
+        if q in ("health", "predict"):
+            request.scope["path"] = "/" + q
+    return await call_next(request)
