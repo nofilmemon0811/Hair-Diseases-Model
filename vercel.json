@@ -1,4 +1,7 @@
 {
-  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index" }],
-  "functions": { "api/index.py": { "maxDuration": 30, "memory": 1024, "excludeFiles": "{public/**,**/__pycache__/**}" } }
+  "rewrites": [
+    { "source": "/api/health", "destination": "/api/index?path=health" },
+    { "source": "/api/predict", "destination": "/api/index?path=predict" }
+  ],
+  "functions": { "api/index.py": { "maxDuration": 30, "memory": 1024 } }
 }
